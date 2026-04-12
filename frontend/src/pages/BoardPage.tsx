@@ -41,6 +41,7 @@ export default function BoardPage() {
         project_id: parseInt(projectId!),
         status: 'todo'
       });
+      refetch();
       setNewTicket({ title: '', description: '' });
       setOpenDialog(false);
     } catch (error) {
