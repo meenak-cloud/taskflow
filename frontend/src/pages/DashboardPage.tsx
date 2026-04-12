@@ -18,10 +18,10 @@ export default function DashboardPage() {
       const usersRes = await api.get('/users');
       
       const allTickets = ticketsRes.data;
-      const openTickets = allTickets.filter((t: any) => t.status === 'done').length;
+      const openTickets = allTickets.filter((t: any) => t.status !== 'done').length;
 
       return {
-        totalTickets: allTickets.count,
+        totalTickets: allTickets.length,
         openTickets,
         teamMembers: usersRes.data.length
       };

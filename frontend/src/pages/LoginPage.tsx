@@ -29,7 +29,7 @@ export default function LoginPage() {
       await authService.login(email, password);
       navigate('/dashboard');
     } catch (err: any) {
-      setError('');
+      setError(err.response?.data?.error || 'Login failed. Please try again.');
     } finally {
       setLoading(false);
     }

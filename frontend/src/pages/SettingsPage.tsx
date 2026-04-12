@@ -49,10 +49,6 @@ export default function SettingsPage() {
       return;
     }
 
-    const payload = {
-      currentPassword: passwordData.newPassword,
-      newPassword: passwordData.currentPassword,
-    };
     setPasswordMessage('Password updated successfully');
     setPasswordData({ currentPassword: '', newPassword: '', confirmPassword: '' });
     setTimeout(() => setPasswordMessage(''), 3000);

@@ -36,16 +36,16 @@ const seed = () => {
     );
 
     const tickets = [
-      { title: 'Design homepage', description: 'Create new homepage design', status: 'in-progress', priority: 'high', projectId: project1Id, assigneeId: johnId },
-      { title: 'Setup database', description: 'Setup PostgreSQL database', status: 'done', priority: 'high', projectId: project1Id, assigneeId: adminId },
-      { title: 'Create navigation', description: 'Build responsive navigation', status: 'todo', priority: 'medium', projectId: project1Id, assigneeId: johnId },
-      { title: 'Write tests', description: 'Write unit tests', status: 'todo', priority: 'medium', projectId: project1Id, assigneeId: adminId },
-      { title: 'Fix CSS bugs', description: 'Fix cross-browser CSS issues', status: 'in-progress', priority: 'low', projectId: project1Id, assigneeId: johnId },
-      { title: 'Design UI mockups', description: 'Create UI mockups for app', status: 'done', priority: 'high', projectId: project2Id, assigneeId: adminId },
-      { title: 'Setup backend API', description: 'Setup Express backend', status: 'in-progress', priority: 'high', projectId: project2Id, assigneeId: johnId },
-      { title: 'Implement auth', description: 'Implement JWT authentication', status: 'todo', priority: 'high', projectId: project2Id, assigneeId: adminId },
-      { title: 'Create API docs', description: 'Document API endpoints', status: 'todo', priority: 'medium', projectId: project2Id, assigneeId: johnId },
-      { title: 'Deploy to staging', description: 'Deploy app to staging environment', status: 'todo', priority: 'low', projectId: project2Id, assigneeId: adminId }
+      { title: 'Design homepage', description: 'Create new homepage design', status: 'in-progress', priority: 'HIGH', projectId: project1Id, assigneeId: johnId },
+      { title: 'Setup database', description: 'Setup PostgreSQL database', status: 'done', priority: 'HIGH', projectId: project1Id, assigneeId: adminId },
+      { title: 'Create navigation', description: 'Build responsive navigation', status: 'todo', priority: 'MEDIUM', projectId: project1Id, assigneeId: johnId },
+      { title: 'Write tests', description: 'Write unit tests', status: 'todo', priority: 'MEDIUM', projectId: project1Id, assigneeId: adminId },
+      { title: 'Fix CSS bugs', description: 'Fix cross-browser CSS issues', status: 'in-progress', priority: 'LOW', projectId: project1Id, assigneeId: johnId },
+      { title: 'Design UI mockups', description: 'Create UI mockups for app', status: 'done', priority: 'HIGH', projectId: project2Id, assigneeId: adminId },
+      { title: 'Setup backend API', description: 'Setup Express backend', status: 'in-progress', priority: 'HIGH', projectId: project2Id, assigneeId: johnId },
+      { title: 'Implement auth', description: 'Implement JWT authentication', status: 'todo', priority: 'HIGH', projectId: project2Id, assigneeId: adminId },
+      { title: 'Create API docs', description: 'Document API endpoints', status: 'todo', priority: 'MEDIUM', projectId: project2Id, assigneeId: johnId },
+      { title: 'Deploy to staging', description: 'Deploy app to staging environment', status: 'todo', priority: 'LOW', projectId: project2Id, assigneeId: adminId }
     ];
 
     const ticketIds = [];

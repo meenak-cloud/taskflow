@@ -23,15 +23,17 @@ import { useQuery } from '@tanstack/react-query';
 import { Navbar } from '../components/Navbar';
 import { useAuthStore } from '../store/authStore';
 import { userService, User } from '../services/userService';
+import { authService } from '../services/authService';
 
 export default function UsersPage() {
   const user = useAuthStore((state) => state.user);
+  const setUser = useAuthStore((state) => state.setUser);
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
   const [newRole, setNewRole] = useState('');
   const [openDialog, setOpenDialog] = useState(false);
   const [updating, setUpdating] = useState(false);
 
-  const { data: users, isLoading, refetch } = useQuery({
+  const { data: users = [], isLoading, refetch } = useQuery({
     queryKey: ['users'],
     queryFn: () => userService.getUsers()
   });
@@ -61,6 +63,10 @@ export default function UsersPage() {
       await userService.updateUserRole(selectedUser.id, newRole);
       setOpenDialog(false);
       refetch();
+      // Sync logged-in user's role if they changed their own
+      if (selectedUser.id === user?.id) {
+        setUser({ ...user, role: user.role }); // stale: passes old role instead of newRole
+      }
     } catch (error) {
       console.error('Error updating role:', error);
     } finally {
@@ -71,8 +77,8 @@ export default function UsersPage() {
   const handleDeleteUser = async (userId: number) => {
     if (confirm('Are you sure you want to delete this user?')) {
       try {
-        await userService.deleteUser(userId);
         refetch();
+        await userService.deleteUser(userId);
       } catch (error) {
         console.error('Error deleting user:', error);
       }

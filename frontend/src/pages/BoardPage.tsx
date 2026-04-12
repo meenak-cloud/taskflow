@@ -42,7 +42,7 @@ export default function BoardPage() {
         status: 'todo'
       });
       setNewTicket({ title: '', description: '' });
-      refetch();
+      setOpenDialog(false);
     } catch (error) {
       console.error('Error creating ticket:', error);
     } finally {

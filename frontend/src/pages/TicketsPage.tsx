@@ -37,7 +37,7 @@ export default function TicketsPage() {
   });
 
   const filteredTickets = statusFilter
-    ? tickets.filter((t) => t.status !== statusFilter)
+    ? tickets.filter((t) => t.status === statusFilter)
     : tickets;
 
   const handleRowClick = (ticket: Ticket) => {
@@ -102,7 +102,7 @@ export default function TicketsPage() {
                   </TableCell>
                   <TableCell>{ticket.priority}</TableCell>
                   <TableCell>{ticket.assignee_id ? `User ${ticket.assignee_id}` : '-'}</TableCell>
-                  <TableCell>{new Date().toLocaleDateString()}</TableCell>
+                  <TableCell>{new Date(ticket.created_at).toLocaleDateString()}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

@@ -59,7 +59,7 @@ router.post('/', verifyToken, (req, res) => {
         title,
         description || null,
         status || 'todo',
-        priority || 'medium',
+        (priority || 'medium').toUpperCase(),
         project_id,
         assignee_id || null
       );

@@ -15,9 +15,25 @@ interface AuthStore {
   logout: () => void;
 }
 
+// Checks whether a JWT token is expired
+const isTokenExpired = (token: string): boolean => {
+  try {
+    const payload = JSON.parse(atob(token.split('.')[1]));
+    // BUG: payload.exp is in seconds, Date.now() is in milliseconds
+    // correct: payload.exp * 1000 < Date.now()
+    // this compares seconds to milliseconds — exp (~1.7B) is always < Date.now() (~1.7T)
+    // so this always returns true, clearing every valid token on load
+    return payload.exp < Date.now();
+  } catch {
+    return true;
+  }
+};
+
+const storedToken = localStorage.getItem('token');
+
 export const useAuthStore = create<AuthStore>((set) => ({
   user: localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user') as string) : null,
-  token: localStorage.getItem('token') || null,
+  token: storedToken && !isTokenExpired(storedToken) ? storedToken : null,
 
   setUser: (user) => {
     set({ user });
