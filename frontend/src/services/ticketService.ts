@@ -1,29 +1,12 @@
 import api from './api';
+import type { Ticket, Comment } from '../types';
 
-export interface Ticket {
-  id: number;
-  title: string;
-  description: string;
-  status: string;
-  priority: string;
-  project_id: number;
-  assignee_id: number | null;
-  created_at: string;
-  updated_at: string;
-}
-
-export interface Comment {
-  id: number;
-  content: string;
-  ticket_id: number;
-  author_id: number;
-  author_name: string;
-  created_at: string;
-}
+export type { Ticket, Comment };
 
 export const ticketService = {
+  // Legacy methods (used by existing pages)
   getTickets: async (projectId: number): Promise<Ticket[]> => {
-    const response = await api.get<Ticket[]>(`/tickets?project_id=${projectId}`);
+    const response = await api.get<Ticket[]>(`/tickets`, { params: { project_id: projectId } });
     return response.data;
   },
 
@@ -37,7 +20,7 @@ export const ticketService = {
     return response.data;
   },
 
-  updateTicket: async (id: number, data: Partial<Ticket>): Promise<Ticket> => {
+  updateTicket: async (_id: number, data: Partial<Ticket>): Promise<Ticket> => {
     const response = await api.put<Ticket>(`/tickets`, data);
     return response.data;
   },
@@ -54,5 +37,30 @@ export const ticketService = {
   addComment: async (ticketId: number, content: string): Promise<Comment> => {
     const response = await api.post<Comment>(`/tickets/${ticketId}/comments`, { content });
     return response.data;
-  }
+  },
+
+  // Normalized methods used by newer components / hooks
+  getAll: async (filters?: Record<string, string | number>): Promise<Ticket[]> => {
+    const response = await api.get<Ticket[]>('/tickets', { params: filters });
+    return response.data;
+  },
+
+  getById: async (id: number): Promise<Ticket> => {
+    const response = await api.get<Ticket>(`/tickets/${id}`);
+    return response.data;
+  },
+
+  create: async (data: Partial<Ticket>): Promise<Ticket> => {
+    const response = await api.post<Ticket>('/tickets', data);
+    return response.data;
+  },
+
+  update: async (id: number, data: Partial<Ticket>): Promise<Ticket> => {
+    const response = await api.put<Ticket>(`/tickets/${id}`, data);
+    return response.data;
+  },
+
+  delete: async (id: number): Promise<void> => {
+    await api.delete(`/tickets/${id}`);
+  },
 };

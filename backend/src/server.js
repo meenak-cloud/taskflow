@@ -5,6 +5,10 @@ import authRoutes from './routes/auth.js';
 import projectRoutes from './routes/projects.js';
 import ticketRoutes from './routes/tickets.js';
 import userRoutes from './routes/users.js';
+import reportsRoutes from './routes/reports.js';
+import activityRoutes from './routes/activity.js';
+import notificationsRoutes from './routes/notifications.js';
+import searchRoutes from './routes/search.js';
 import db from './db/db.js'; // Initialize database
 import bcryptjs from 'bcryptjs';
 
@@ -48,6 +52,10 @@ app.use('/api/auth', authRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/tickets', ticketRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/reports', reportsRoutes);
+app.use('/api/activity', activityRoutes);
+app.use('/api/notifications', notificationsRoutes);
+app.use('/api/search', searchRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
