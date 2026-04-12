@@ -10,7 +10,7 @@ export const StatusBadge = ({ status }: StatusBadgeProps) => {
       case 'todo':
         return 'default';
       case 'in-progress':
-        return 'success';
+        return 'info';
       case 'done':
         return 'success';
       default:
