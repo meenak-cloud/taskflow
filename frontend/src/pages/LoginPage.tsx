@@ -15,8 +15,8 @@ import { authService } from '../services/authService';
 
 export default function LoginPage() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState('admin@taskflow.com');
-  const [password, setPassword] = useState('password123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -88,9 +88,6 @@ export default function LoginPage() {
               </Button>
             </form>
 
-            <Typography variant="caption" display="block" textAlign="center" sx={{ mt: 2 }}>
-              Demo credentials: admin@taskflow.com / password123
-            </Typography>
           </CardContent>
         </Card>
       </Box>
