@@ -5,7 +5,34 @@ import authRoutes from './routes/auth.js';
 import projectRoutes from './routes/projects.js';
 import ticketRoutes from './routes/tickets.js';
 import userRoutes from './routes/users.js';
-import './db/db.js'; // Initialize database
+import db from './db/db.js'; // Initialize database
+import bcryptjs from 'bcryptjs';
+
+// Auto-seed if database is empty
+const userCount = db.prepare('SELECT COUNT(*) as count FROM users').get();
+if (userCount.count === 0) {
+  console.log('Empty database detected — seeding...');
+  const hash = bcryptjs.hashSync('password123', 10);
+  const adminId = db.prepare('INSERT INTO users (name, email, password_hash, role) VALUES (?,?,?,?)').run('Admin User','admin@taskflow.com', hash, 'admin').lastInsertRowid;
+  const johnId  = db.prepare('INSERT INTO users (name, email, password_hash, role) VALUES (?,?,?,?)').run('John Doe','john@taskflow.com', hash, 'member').lastInsertRowid;
+  const p1 = db.prepare('INSERT INTO projects (name, description, owner_id) VALUES (?,?,?)').run('Website Redesign','Redesign company website', adminId).lastInsertRowid;
+  const p2 = db.prepare('INSERT INTO projects (name, description, owner_id) VALUES (?,?,?)').run('Mobile App','Build iOS and Android app', johnId).lastInsertRowid;
+  const tickets = [
+    ['Design homepage','Create new homepage design','in-progress','HIGH',p1,johnId],
+    ['Setup database','Setup PostgreSQL database','done','HIGH',p1,adminId],
+    ['Create navigation','Build responsive navigation','todo','MEDIUM',p1,johnId],
+    ['Write tests','Write unit tests','todo','MEDIUM',p1,adminId],
+    ['Fix CSS bugs','Fix cross-browser CSS issues','in-progress','LOW',p1,johnId],
+    ['Design UI mockups','Create UI mockups for app','done','HIGH',p2,adminId],
+    ['Setup backend API','Setup Express backend','in-progress','HIGH',p2,johnId],
+    ['Implement auth','Implement JWT authentication','todo','HIGH',p2,adminId],
+    ['Create API docs','Document API endpoints','todo','MEDIUM',p2,johnId],
+    ['Deploy to staging','Deploy app to staging environment','todo','LOW',p2,adminId],
+  ];
+  const ins = db.prepare('INSERT INTO tickets (title,description,status,priority,project_id,assignee_id) VALUES (?,?,?,?,?,?)');
+  tickets.forEach(t => ins.run(...t));
+  console.log('✓ Auto-seed complete — login: admin@taskflow.com / password123');
+}
 
 dotenv.config();
 

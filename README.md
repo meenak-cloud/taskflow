@@ -22,24 +22,27 @@ A full-stack project management app — React + TypeScript frontend, Node.js + E
 
 ## Getting Started
 
-### 1. Backend
+### First time setup (installs deps, seeds DB, starts both servers)
 
 ```bash
-cd backend
-npm install
-node src/db/seed.js   # seed demo data
-npm start             # runs on http://localhost:5000
+npm run setup
 ```
 
-### 2. Frontend
+### Day-to-day
 
 ```bash
-cd frontend
-npm install
-npm run dev           # runs on http://localhost:3000
+npm run dev        # starts backend + frontend together
 ```
 
-### 3. Login
+### Reseed the database (resets all data back to demo state)
+
+```bash
+npm run reseed
+```
+
+> The backend also auto-seeds on startup if the database is empty — no manual step needed after a fresh clone.
+
+### Login
 
 ```
 Email:    admin@taskflow.com
