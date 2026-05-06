@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import {
   Container,
-  Box,
   Card,
   CardContent,
   TextField,
@@ -12,10 +11,12 @@ import {
 } from '@mui/material';
 import { Navbar } from '../components/Navbar';
 import { useAuthStore } from '../store/authStore';
+import { userService } from '../services/userService';
 
 export default function SettingsPage() {
   const user = useAuthStore((state) => state.user);
-  
+  const setUser = useAuthStore((state) => state.setUser);
+
   const [profileData, setProfileData] = useState({
     name: user?.name || '',
     email: user?.email || ''
@@ -28,16 +29,26 @@ export default function SettingsPage() {
   });
 
   const [profileMessage, setProfileMessage] = useState('');
+  const [profileError, setProfileError] = useState('');
   const [passwordMessage, setPasswordMessage] = useState('');
   const [passwordError, setPasswordError] = useState('');
 
   const handleUpdateProfile = async () => {
-    setProfileMessage('Profile updated successfully');
-    setTimeout(() => setProfileMessage(''), 3000);
+    setProfileMessage('');
+    setProfileError('');
+    try {
+      const updatedUser = await userService.updateProfile(profileData);
+      setUser(updatedUser);
+      setProfileMessage('Profile updated successfully');
+      setTimeout(() => setProfileMessage(''), 3000);
+    } catch (err: any) {
+      setProfileError(err?.response?.data?.error || 'Failed to update profile');
+    }
   };
 
   const handleUpdatePassword = async () => {
     setPasswordError('');
+    setPasswordMessage('');
 
     if (passwordData.newPassword !== passwordData.confirmPassword) {
       setPasswordError('New password and confirmation do not match');
@@ -49,9 +60,17 @@ export default function SettingsPage() {
       return;
     }
 
-    setPasswordMessage('Password updated successfully');
-    setPasswordData({ currentPassword: '', newPassword: '', confirmPassword: '' });
-    setTimeout(() => setPasswordMessage(''), 3000);
+    try {
+      await userService.changePassword({
+        currentPassword: passwordData.currentPassword,
+        newPassword: passwordData.newPassword,
+      });
+      setPasswordMessage('Password updated successfully');
+      setPasswordData({ currentPassword: '', newPassword: '', confirmPassword: '' });
+      setTimeout(() => setPasswordMessage(''), 3000);
+    } catch (err: any) {
+      setPasswordError(err?.response?.data?.error || 'Failed to update password');
+    }
   };
 
   return (
@@ -69,6 +88,12 @@ export default function SettingsPage() {
             {profileMessage && (
               <Alert severity="success" sx={{ mb: 2 }}>
                 {profileMessage}
+              </Alert>
+            )}
+
+            {profileError && (
+              <Alert severity="error" sx={{ mb: 2 }}>
+                {profileError}
               </Alert>
             )}
 
